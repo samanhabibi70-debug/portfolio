@@ -22,6 +22,8 @@
       --danger-soft: #FEE2E2;
       --ok: #059669;
       --ok-soft: #D1FAE5;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
       --radius: 18px;
       --shadow: 0 8px 28px rgba(17, 17, 17, 0.05);
     }
@@ -202,6 +204,52 @@
       font-weight: 600;
       margin-bottom: 14px;
     }
+    .warn-box {
+      background: var(--warn-soft);
+      color: var(--warn);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* Drive Sync Card */
+    .sync-card {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
+      border: 1px solid #FED7AA;
+    }
+    .sync-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .sync-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .folder-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .folder-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #FDBA74;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #9A3412;
+    }
 
     /* Dashboard Header */
     .topbar {
@@ -278,7 +326,7 @@
     .card-sub {
       font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -545,7 +593,7 @@
         <span class="brand-badge">Admin Panel</span>
       </div>
       <h1>ورود به پنل مدیریت سایت</h1>
-      <p class="sub">هر تغییری اینجا ذخیره کنید، مستقیم در گوگل شیت ثبت و روی سایت مشتری‌ها نمایش داده می‌شود.</p>
+      <p class="sub">هر تغییری اینجا ذخیره کنید یا از پوشه‌های گوگل درایو همگام‌سازی بزنید، مستقیم روی سایت مشتری‌ها نمایش داده می‌شود.</p>
 
       <div id="loginError" class="error-box hidden"></div>
 
@@ -581,7 +629,7 @@
           <span class="status-pill" id="elStatus">● متصل به گوگل شیت</span>
         </div>
         <div class="top-actions">
-          <button id="btnRefresh" class="btn btn-outline btn-sm">🔄 همگام‌سازی</button>
+          <button id="btnRefresh" class="btn btn-outline btn-sm">🔄 همگام‌سازی شیت</button>
           <a href="https://samanhabibi70-debug.github.io/portfolio/" target="_blank" rel="noopener" class="btn btn-dark btn-sm">سایت مشتری‌ها ↗</a>
           <button id="btnLogout" class="btn btn-danger btn-sm">خروج</button>
         </div>
@@ -598,9 +646,25 @@
 
       <!-- TAB 1: VIDEOS -->
       <div id="tab-videos" class="tab-pane">
+        <!-- DRIVE SYNC CARD -->
+        <div class="card sync-card">
+          <div class="sync-head">
+            <div>
+              <div class="card-title">📂 همگام‌سازی با پوشه‌های گوگل درایو</div>
+              <div class="card-sub" style="margin-bottom:0;">ویدیوها یا پوشه‌های جدید را داخل پوشه <strong>Portfolio</strong> در گوگل درایو اضافه کنید و این دکمه را بزنید تا خودکار وارد شیت و سایت شوند.</div>
+            </div>
+            <div class="sync-actions">
+              <button id="btnSyncDrive" class="btn btn-primary btn-sm">🔄 اسکن و همگام‌سازی از درایو</button>
+              <a href="https://drive.google.com/drive/folders/1guMzjUX6ThbboGIiDbvAmTbY9ldDx7Jj" target="_blank" rel="noopener" class="btn btn-outline btn-sm">باز کردن پوشه درایو ↗</a>
+            </div>
+          </div>
+          <div class="folder-list" id="elDriveFolders"></div>
+          <div class="warn-box hidden" id="elDriveError"></div>
+        </div>
+
         <div class="card">
-          <div class="card-title">افزودن ویدیوی جدید</div>
-          <div class="card-sub">لینک فایل ویدیو از گوگل درایو را پیست کنید؛ با نوشتن نام دسته‌بندی جدید (مثلاً یوتیوب)، دکمه فیلترش خودکار روی سایت ساخته می‌شود.</div>
+          <div class="card-title">افزودن دستی ویدیوی جدید</div>
+          <div class="card-sub">اگر نمی‌خواهید از پوشه‌های درایو اسکن بزنید، لینک تکی فایل را اینجا وارد کنید.</div>
           <div class="add-video-layout">
             <div>
               <div class="grid-2">
@@ -784,6 +848,7 @@
           <div class="grid-2" style="margin-top:10px;">
             <a class="btn btn-outline" href="https://samanhabibi70-debug.github.io/portfolio/" target="_blank" rel="noopener">🌐 باز کردن سایت عمومی مشتری‌ها</a>
             <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/14kozLBeuRlO_PxqYaRiHRIzy0-foGvPF_k6ndYxF1vY/edit" target="_blank" rel="noopener">📊 باز کردن فایل گوگل شیت</a>
+            <a class="btn btn-outline full" href="https://drive.google.com/drive/folders/1guMzjUX6ThbboGIiDbvAmTbY9ldDx7Jj" target="_blank" rel="noopener">📂 باز کردن پوشه اصلی نمونه‌کارها در گوگل درایو</a>
           </div>
           <div class="field" style="margin-top:16px; margin-bottom:0;">
             <label>لینک Apps Script متصل</label>
@@ -855,7 +920,7 @@
     const STORAGE_KEY = "saman_admin_creds_v1";
     let apiUrl = "";
     let password = "";
-    let dataState = { settings: {}, portfolio: [], services: [] };
+    let dataState = { settings: {}, portfolio: [], services: [], driveFolders: [], driveError: "" };
     let adminFilterCat = "همه";
     let editingVideoRow = null;
     let editingServiceRow = null;
@@ -881,7 +946,7 @@
       el.textContent = msg;
       el.className = "toast show " + type;
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
     }
 
     function setLoading(show, text = "در حال ارتباط با گوگل شیت...") {
@@ -913,6 +978,7 @@
       const t = new Date();
       document.getElementById("elStatus").textContent = "● متصل — " + t.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
       document.getElementById("elConnectedUrl").value = apiUrl;
+      renderDriveFolders();
       renderCategories();
       renderVideos();
       populateSettingsForm();
@@ -920,10 +986,37 @@
       populateAppearanceForm();
     }
 
+    function renderDriveFolders() {
+      const wrap = document.getElementById("elDriveFolders");
+      const errBox = document.getElementById("elDriveError");
+      const folders = Array.isArray(dataState.driveFolders) ? dataState.driveFolders : [];
+
+      if (dataState.driveError) {
+        errBox.textContent = "⚠️ برای فعال‌سازی اسکن پوشه‌های گوگل درایو، نسخه جدید کد Apps Script را قرار دهید، یک‌بار تابع syncDriveManual را Run و دسترسی درایو را تایید کنید، سپس دوباره Deploy (New version) بزنید.";
+        errBox.classList.remove("hidden");
+      } else {
+        errBox.classList.add("hidden");
+      }
+
+      if (!folders.length) {
+        wrap.innerHTML = `<span style="font-size:0.82rem; color:var(--text-muted);">پوشه‌ای از گوگل درایو هنوز دریافت نشده است. پس از به‌روزرسانی کد Apps Script، پوشه‌های Portfolio اینجا نمایش داده می‌شوند.</span>`;
+        return;
+      }
+
+      const counts = {};
+      (dataState.portfolio || []).forEach(v => {
+        counts[v.Category] = (counts[v.Category] || 0) + 1;
+      });
+
+      wrap.innerHTML = `<span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">پوشه‌های شناسایی‌شده در درایو:</span>` +
+        folders.map(name => `<span class="folder-pill">📁 ${esc(name)} <span style="opacity:0.65;">(${counts[name] || 0})</span></span>`).join("");
+    }
+
     function getUniqueCategories() {
       const base = ["پزشکی و زیبایی", "آموزشی", "فروش و خدمات", "یوتیوب"];
+      const fromDrive = Array.isArray(dataState.driveFolders) ? dataState.driveFolders : [];
       const fromData = (dataState.portfolio || []).map(v => v.Category).filter(Boolean);
-      return [...new Set([...fromData, ...base])];
+      return [...new Set([...fromDrive, ...fromData, ...base])];
     }
 
     function renderCategories() {
@@ -940,7 +1033,8 @@
       const items = dataState.portfolio || [];
       document.getElementById("elVideoCount").textContent = items.length;
 
-      const filterCats = ["همه", ...new Set(items.map(v => v.Category).filter(Boolean))];
+      const fromDrive = Array.isArray(dataState.driveFolders) ? dataState.driveFolders : [];
+      const filterCats = ["همه", ...new Set([...fromDrive, ...items.map(v => v.Category).filter(Boolean)])];
       if (!filterCats.includes(adminFilterCat)) adminFilterCat = "همه";
 
       const filterWrap = document.getElementById("adminFilterChips");
@@ -961,7 +1055,7 @@
 
       const listEl = document.getElementById("elVideoList");
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px;">ویدیویی با این فیلتر پیدا نشد.</div>`;
+        listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px;">ویدیویی در این دسته‌بندی ثبت نشده است.</div>`;
         return;
       }
 
@@ -1043,6 +1137,7 @@
             setLoading(true, "در حال حذف ویدیو...");
             const res = await callApi("deleteVideo", { row: v.row });
             dataState = res.data;
+            renderDriveFolders();
             renderCategories();
             renderVideos();
             showToast(res.message || "ویدیو حذف شد");
@@ -1135,7 +1230,6 @@
       document.getElementById("elFontPreview").style.fontFamily = `'${font}', sans-serif`;
     }
 
-    // Update Add Video live preview
     function updateAddPreview() {
       const id = extractDriveId(document.getElementById("addVidLink").value);
       const orient = document.getElementById("addVidOrient").value;
@@ -1200,7 +1294,7 @@
       apiUrl = url;
       password = pwd;
       try {
-        setLoading(true, "در حال ورود و دریافت اطلاعات از گوگل شیت...");
+        setLoading(true, "در حال ورود و دریافت اطلاعات...");
         const res = await callApi("login");
         dataState = res.data;
         if (document.getElementById("chkRemember").checked) {
@@ -1234,13 +1328,32 @@
 
     document.getElementById("btnRefresh").onclick = async () => {
       try {
-        setLoading(true, "در حال همگام‌سازی...");
+        setLoading(true, "در حال همگام‌سازی شیت...");
         const res = await callApi("getAll");
         dataState = res.data;
         renderAll();
         showToast("اطلاعات از گوگل شیت به‌روزرسانی شد ✅");
       } catch (e) {
         showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Sync from Google Drive folders
+    document.getElementById("btnSyncDrive").onclick = async () => {
+      try {
+        setLoading(true, "در حال اسکن پوشه‌ها و ویدیوهای گوگل درایو...");
+        const res = await callApi("syncFromDrive");
+        dataState = res.data;
+        renderAll();
+        showToast(res.message || "همگام‌سازی از گوگل درایو انجام شد ✅");
+      } catch (e) {
+        if (String(e.message).includes("دستور ناشناخته")) {
+          showToast("ابتدا نسخه جدید کد Apps Script را در گوگل شیت جایگزین و Deploy (New version) کنید.", "error");
+        } else {
+          showToast(e.message, "error");
+        }
       } finally {
         setLoading(false);
       }
@@ -1264,6 +1377,7 @@
         document.getElementById("addVidTitle").value = "";
         document.getElementById("addVidLink").value = "";
         updateAddPreview();
+        renderDriveFolders();
         renderCategories();
         renderVideos();
         showToast("ویدیوی جدید روی سایت ثبت شد ✅");
@@ -1291,6 +1405,7 @@
         const res = await callApi("updateVideo", { row: editingVideoRow, item });
         dataState = res.data;
         closeEditVid();
+        renderDriveFolders();
         renderCategories();
         renderVideos();
         showToast("تغییرات ویدیو ذخیره شد ✅");
