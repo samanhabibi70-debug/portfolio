@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت | SAMAN HABIBI</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;600;700;800&family=Lalezar&family=Plus+Jakarta+Sans:wght@700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F6F4;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEFEC;
+      --text: #111111;
+      --text-muted: #5C5C58;
+      --border: #E3E3DF;
+      --accent: #FF5722;
+      --accent-hover: #E64A19;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --ok: #059669;
+      --ok-soft: #D1FAE5;
+      --radius: 18px;
+      --shadow: 0 8px 28px rgba(17, 17, 17, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    button, input, textarea, select { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Login */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .brand-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 87, 34, 0.12);
+      color: var(--accent);
+    }
+    .login-card h1 {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .login-card p.sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .field .hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FAFAFA;
+      color: var(--text);
+      font-size: 0.92rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+    .prefix-group {
+      display: flex;
+      direction: ltr;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FAFAFA;
+    }
+    .prefix-group:focus-within { border-color: var(--accent); background: #fff; }
+    .prefix-label {
+      padding: 11px 12px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .prefix-group input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      min-width: 0;
+    }
+    .prefix-group input:focus { outline: none; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.18s;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-dark { background: #111; color: #fff; }
+    .btn-dark:hover:not(:disabled) { opacity: 0.9; }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { border-color: #111; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: #FECACA; }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .error-box {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Dashboard Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 22px 0 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s;
+    }
+    .tab-btn.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+
+    /* Quick Category Chips */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .chip:hover, .chip.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    /* Video Add Preview */
+    .add-video-layout {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 18px;
+      align-items: start;
+    }
+    .mini-preview {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 8px;
+    }
+    .mini-preview.horizontal { aspect-ratio: 16 / 9; }
+    .mini-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Video List */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .toolbar .input { max-width: 280px; }
+    .video-list { display: flex; flex-direction: column; gap: 10px; }
+    .video-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FAFAFA;
+    }
+    .video-thumb {
+      width: 64px;
+      height: 82px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1b1b22, #32323d);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .v-meta { min-width: 0; }
+    .v-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; }
+    .v-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 87, 34, 0.1);
+      color: var(--accent);
+    }
+    .badge.gray { background: var(--surface-soft); color: var(--text-muted); }
+    .v-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+    /* Services List */
+    .service-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FAFAFA;
+      margin-bottom: 10px;
+    }
+    .service-row h4 { font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
+    .service-row p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Appearance */
+    .theme-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .theme-option {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.18s;
+      background: var(--surface);
+    }
+    .theme-option.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.14); }
+    .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
+      cursor: pointer;
+    }
+    .font-preview {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Sticky Save Bar */
+    .save-bar {
+      position: sticky;
+      bottom: 14px;
+      background: rgba(17, 17, 17, 0.94);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      z-index: 30;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .video-frame-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .modal-box.horizontal { max-width: 780px; }
+    .modal-box.horizontal .video-frame-wrap { aspect-ratio: 16 / 9; }
+    .video-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Loading & Toast */
+    .loading-bar {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .loading-bar.show { display: flex; }
+    .spinner-card {
+      background: #111;
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.2);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 200;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--danger); }
+    .toast.ok { background: var(--ok); }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-4, .add-video-layout { grid-template-columns: 1fr; }
+      .mini-preview { max-width: 180px; margin: 0 auto; }
+      .video-row { grid-template-columns: 56px 1fr; }
+      .v-actions { grid-column: 1 / -1; justify-content: flex-start; }
+      .service-row { flex-direction: column; }
+      .save-bar { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-row">
+        <span class="brand-name">SAMAN HABIBI</span>
+        <span class="brand-badge">Admin Panel</span>
+      </div>
+      <h1>ورود به پنل مدیریت سایت</h1>
+      <p class="sub">هر تغییری اینجا ذخیره کنید، مستقیم در گوگل شیت ثبت و روی سایت مشتری‌ها نمایش داده می‌شود.</p>
+
+      <div id="loginError" class="error-box hidden"></div>
+
+      <div class="field">
+        <label for="inpApiUrl">لینک اتصال (Apps Script Web App URL)</label>
+        <input id="inpApiUrl" class="input" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div class="hint">فقط یک‌بار از بخش Deploy گوگل شیت کپی کنید (انتهای لینک باید <code>/exec</code> باشد).</div>
+      </div>
+
+      <div class="field">
+        <label for="inpPassword">رمز عبور</label>
+        <input id="inpPassword" class="input" type="password" dir="ltr" placeholder="••••••••" />
+      </div>
+
+      <label class="checkbox-row">
+        <input id="chkRemember" type="checkbox" checked />
+        <span>ذخیره لینک و رمز روی این دستگاه (فقط دستگاه شخصی خودم)</span>
+      </label>
+
+      <button id="btnLogin" class="btn btn-primary btn-block">ورود به پنل مدیریت</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboardView" class="hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="top-left">
+          <div class="brand-row" style="margin:0;">
+            <span class="brand-name" style="font-size:1.05rem;">SAMAN HABIBI</span>
+            <span class="brand-badge">پنل مدیریت</span>
+          </div>
+          <span class="status-pill" id="elStatus">● متصل به گوگل شیت</span>
+        </div>
+        <div class="top-actions">
+          <button id="btnRefresh" class="btn btn-outline btn-sm">🔄 همگام‌سازی</button>
+          <a href="https://samanhabibi70-debug.github.io/portfolio/" target="_blank" rel="noopener" class="btn btn-dark btn-sm">سایت مشتری‌ها ↗</a>
+          <button id="btnLogout" class="btn btn-danger btn-sm">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 40px;">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="videos">🎬 نمونه‌کارها</button>
+        <button class="tab-btn" data-tab="info">📞 تماس، آمار و معرفی</button>
+        <button class="tab-btn" data-tab="services">🧰 خدمات</button>
+        <button class="tab-btn" data-tab="appearance">🎨 ظاهر و لینک‌ها</button>
+      </div>
+
+      <!-- TAB 1: VIDEOS -->
+      <div id="tab-videos" class="tab-pane">
+        <div class="card">
+          <div class="card-title">افزودن ویدیوی جدید</div>
+          <div class="card-sub">لینک فایل ویدیو از گوگل درایو را پیست کنید؛ با نوشتن نام دسته‌بندی جدید (مثلاً یوتیوب)، دکمه فیلترش خودکار روی سایت ساخته می‌شود.</div>
+          <div class="add-video-layout">
+            <div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="addVidTitle">عنوان ویدیو</label>
+                  <input id="addVidTitle" class="input" placeholder="مثلاً: ریلز معرفی کلینیک" />
+                </div>
+                <div class="field">
+                  <label for="addVidCat">دسته‌بندی</label>
+                  <input id="addVidCat" class="input" list="categoryList" placeholder="انتخاب یا تایپ دسته جدید..." />
+                  <datalist id="categoryList"></datalist>
+                  <div class="chips-row" id="quickCatChips"></div>
+                </div>
+                <div class="field full">
+                  <label for="addVidLink">لینک گوگل درایو</label>
+                  <input id="addVidLink" class="input" dir="ltr" placeholder="https://drive.google.com/file/d/.../view" />
+                </div>
+                <div class="field">
+                  <label for="addVidOrient">نوع کادر</label>
+                  <select id="addVidOrient" class="select">
+                    <option value="عمودی">عمودی (۹:۱۶ - ریلز)</option>
+                    <option value="افقی">افقی (۱۶:۹ - یوتیوب/تیزر)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="addVidPos">محل قرارگیری در لیست</label>
+                  <select id="addVidPos" class="select">
+                    <option value="top">ابتدای لیست (جدیدترین)</option>
+                    <option value="bottom">انتهای لیست</option>
+                  </select>
+                </div>
+              </div>
+              <button id="btnAddVideo" class="btn btn-primary">➕ افزودن ویدیو و ذخیره در شیت</button>
+            </div>
+            <div>
+              <div class="mini-preview" id="addVidPreview">پیش‌نمایش کاور<br/>پس از وارد کردن لینک</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <div class="card-title" style="margin:0;">لیست ویدیوهای فعلی (<span id="elVideoCount">0</span>)</div>
+              <div class="card-sub" style="margin:0;">با دکمه‌های بالا/پایین می‌توانید ترتیب نمایش روی سایت را عوض کنید.</div>
+            </div>
+            <input id="inpSearchVideo" class="input" placeholder="جستجو در عنوان یا دسته..." />
+          </div>
+          <div class="chips-row" id="adminFilterChips" style="margin-bottom: 14px;"></div>
+          <div class="video-list" id="elVideoList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: INFO, CONTACT, STATS -->
+      <div id="tab-info" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-title">اطلاعات تماس</div>
+          <div class="card-sub">فقط آیدی یا شماره را وارد کنید. هر فیلدی را خالی بگذارید، از سایت مشتری‌ها مخفی می‌شود.</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="setInstagram">آیدی اینستاگرام</label>
+              <div class="prefix-group">
+                <span class="prefix-label">instagram.com/</span>
+                <input id="setInstagram" placeholder="saman__edit" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="setPhone">شماره تماس</label>
+              <input id="setPhone" class="input" dir="ltr" placeholder="09120000000" />
+            </div>
+            <div class="field">
+              <label for="setTelegram">آیدی تلگرام</label>
+              <div class="prefix-group">
+                <span class="prefix-label">t.me/</span>
+                <input id="setTelegram" placeholder="your_id" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="setWhatsApp">شماره واتس‌اپ</label>
+              <div class="prefix-group">
+                <span class="prefix-label">wa.me/</span>
+                <input id="setWhatsApp" placeholder="989120000000" />
+              </div>
+              <div class="hint">با کد کشور و بدون علامت + (مثلاً 989120000000)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">آمارهای صفحه اول</div>
+          <div class="card-sub">برای مخفی کردن هر آمار، مقدار عدد آن را خالی بگذارید.</div>
+          <div class="grid-4">
+            <div class="field"><label for="setStat1Value">عدد آمار ۱</label><input id="setStat1Value" class="input" dir="ltr" /></div>
+            <div class="field"><label for="setStat1Label">عنوان آمار ۱</label><input id="setStat1Label" class="input" /></div>
+            <div class="field"><label for="setStat2Value">عدد آمار ۲</label><input id="setStat2Value" class="input" dir="ltr" /></div>
+            <div class="field"><label for="setStat2Label">عنوان آمار ۲</label><input id="setStat2Label" class="input" /></div>
+            <div class="field"><label for="setStat3Value">عدد آمار ۳</label><input id="setStat3Value" class="input" dir="ltr" /></div>
+            <div class="field"><label for="setStat3Label">عنوان آمار ۳</label><input id="setStat3Label" class="input" /></div>
+            <div class="field"><label for="setStat4Value">عدد آمار ۴</label><input id="setStat4Value" class="input" dir="ltr" /></div>
+            <div class="field"><label for="setStat4Label">عنوان آمار ۴</label><input id="setStat4Label" class="input" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">هدر و بخش درباره من</div>
+          <div class="grid-2">
+            <div class="field"><label for="setBrandName">نام برند (انگلیسی)</label><input id="setBrandName" class="input" dir="ltr" /></div>
+            <div class="field"><label for="setBrandBadge">عنوان کوچک کنار لوگو</label><input id="setBrandBadge" class="input" dir="ltr" /></div>
+            <div class="field full"><label for="setHeroTitle">تیتر اصلی صفحه اول</label><input id="setHeroTitle" class="input" /></div>
+            <div class="field full"><label for="setHeroSubtitle">زیرتیتر معرفی</label><textarea id="setHeroSubtitle" class="textarea" rows="2"></textarea></div>
+            <div class="field full"><label for="setAboutText">متن درباره من</label><textarea id="setAboutText" class="textarea" rows="4"></textarea></div>
+          </div>
+        </div>
+
+        <div class="save-bar">
+          <span>تغییرات را پس از ویرایش ذخیره کنید تا روی سایت اعمال شوند.</span>
+          <button id="btnSaveInfo" class="btn btn-primary">💾 ذخیره در گوگل شیت</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: SERVICES -->
+      <div id="tab-services" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-title">افزودن خدمت جدید</div>
+          <div class="grid-2">
+            <div class="field"><label for="addSrvTitle">عنوان خدمت</label><input id="addSrvTitle" class="input" placeholder="مثلاً: فیلمبرداری و نورپردازی" /></div>
+            <div class="field"><label for="addSrvDesc">توضیح کوتاه</label><input id="addSrvDesc" class="input" placeholder="توضیح مختصر درباره این خدمت..." /></div>
+          </div>
+          <button id="btnAddService" class="btn btn-primary">➕ افزودن خدمت جدید</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">خدمات فعلی سایت</div>
+          <div class="card-sub">اگر تمام خدمات را پاک کنید، بخش خدمات از سایت مخفی می‌شود.</div>
+          <div id="elServiceList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: APPEARANCE -->
+      <div id="tab-appearance" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-title">تم و رنگ سایت مشتری‌ها</div>
+          <div class="card-sub">پس از ذخیره، ظاهر سایت عمومی برای تمام بازدیدکننده‌ها تغییر می‌کند.</div>
+          <div class="field">
+            <label>حالت نمایش (تم)</label>
+            <div class="theme-cards">
+              <div class="theme-option" id="themeOptLight" data-theme-val="light">☀️ تم روشن (مدرن و مینیمال)</div>
+              <div class="theme-option" id="themeOptDark" data-theme-val="dark">🌙 تم تیره (سینمایی)</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>رنگ اصلی سایت</label>
+            <div class="swatch-row">
+              <input id="setAccentPicker" type="color" style="width:46px; height:38px; border:none; background:none; cursor:pointer;" />
+              <input id="setAccentHex" class="input" dir="ltr" style="max-width:140px;" placeholder="#FF5722" />
+              <button type="button" class="swatch" data-color="#FF5722" style="background:#FF5722" title="نارنجی"></button>
+              <button type="button" class="swatch" data-color="#2563EB" style="background:#2563EB" title="آبی"></button>
+              <button type="button" class="swatch" data-color="#10B981" style="background:#10B981" title="سبز"></button>
+              <button type="button" class="swatch" data-color="#8B5CF6" style="background:#8B5CF6" title="بنفش"></button>
+              <button type="button" class="swatch" data-color="#E11D48" style="background:#E11D48" title="زرشکی"></button>
+              <button type="button" class="swatch" data-color="#F59E0B" style="background:#F59E0B" title="کهربایی"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="setFont">فونت سایت</label>
+            <select id="setFont" class="select" style="max-width:280px;">
+              <option value="Vazirmatn">Vazirmatn (وزیرمتن - استاندارد و شیک)</option>
+              <option value="Estedad">Estedad (استعداد - مدرن)</option>
+              <option value="Lalezar">Lalezar (لاله‌زار - بولد و نمایشی)</option>
+            </select>
+            <div class="font-preview" id="elFontPreview">نمونه نمایش متن فارسی — تدوینگر و مشاور محتوای ویدیویی (+3000 پروژه)</div>
+          </div>
+
+          <button id="btnSaveAppearance" class="btn btn-primary">💾 ذخیره ظاهر در گوگل شیت</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">لینک‌های کلیدی</div>
+          <div class="grid-2" style="margin-top:10px;">
+            <a class="btn btn-outline" href="https://samanhabibi70-debug.github.io/portfolio/" target="_blank" rel="noopener">🌐 باز کردن سایت عمومی مشتری‌ها</a>
+            <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/14kozLBeuRlO_PxqYaRiHRIzy0-foGvPF_k6ndYxF1vY/edit" target="_blank" rel="noopener">📊 باز کردن فایل گوگل شیت</a>
+          </div>
+          <div class="field" style="margin-top:16px; margin-bottom:0;">
+            <label>لینک Apps Script متصل</label>
+            <input id="elConnectedUrl" class="input" dir="ltr" readonly />
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- EDIT VIDEO MODAL -->
+  <div id="editVideoModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>ویرایش ویدیو</h3>
+        <button class="btn btn-outline btn-sm" id="btnCloseEditVid">✕</button>
+      </div>
+      <div class="field"><label>عنوان ویدیو</label><input id="editVidTitle" class="input" /></div>
+      <div class="field"><label>دسته‌بندی</label><input id="editVidCat" class="input" list="categoryList" /></div>
+      <div class="field"><label>لینک گوگل درایو</label><input id="editVidLink" class="input" dir="ltr" /></div>
+      <div class="field">
+        <label>نوع کادر</label>
+        <select id="editVidOrient" class="select">
+          <option value="عمودی">عمودی (۹:۱۶)</option>
+          <option value="افقی">افقی (۱۶:۹)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" id="btnCancelEditVid">انصراف</button>
+        <button class="btn btn-primary" id="btnConfirmEditVid">ذخیره تغییرات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT SERVICE MODAL -->
+  <div id="editServiceModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>ویرایش خدمت</h3>
+        <button class="btn btn-outline btn-sm" id="btnCloseEditSrv">✕</button>
+      </div>
+      <div class="field"><label>عنوان خدمت</label><input id="editSrvTitle" class="input" /></div>
+      <div class="field"><label>توضیح کوتاه</label><textarea id="editSrvDesc" class="textarea" rows="3"></textarea></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" id="btnCancelEditSrv">انصراف</button>
+        <button class="btn btn-primary" id="btnConfirmEditSrv">ذخیره تغییرات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW VIDEO MODAL -->
+  <div id="previewModal" class="modal-backdrop">
+    <div class="modal-box" id="previewModalBox" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="previewTitle" style="font-size:1rem;">پیش‌نمایش</h3>
+        <button class="btn btn-outline btn-sm" id="btnClosePreview">✕</button>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe id="previewIframe" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING & TOAST -->
+  <div id="loadingOverlay" class="loading-bar"><div class="spinner-card" id="loadingText">در حال ارتباط با گوگل شیت...</div></div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "saman_admin_creds_v1";
+    let apiUrl = "";
+    let password = "";
+    let dataState = { settings: {}, portfolio: [], services: [] };
+    let adminFilterCat = "همه";
+    let editingVideoRow = null;
+    let editingServiceRow = null;
+    let selectedTheme = "light";
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function extractDriveId(url) {
+      if (!url) return "";
+      const m = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : "";
+    }
+
+    function showToast(msg, type = "ok") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show " + type;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function setLoading(show, text = "در حال ارتباط با گوگل شیت...") {
+      document.getElementById("loadingText").textContent = text;
+      document.getElementById("loadingOverlay").classList.toggle("show", show);
+    }
+
+    async function callApi(action, extra = {}) {
+      const payload = Object.assign({ action, password }, extra);
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+      if (!res.ok) throw new Error("خطا در ارتباط با سرور گوگل (" + res.status + ")");
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error("پاسخ نامعتبر از Apps Script. مطمئن شوید لینک /exec را کپی کرده‌اید و دسترسی روی Anyone است.");
+      }
+      if (!json.ok) throw new Error(json.error || "عملیات انجام نشد.");
+      return json;
+    }
+
+    function renderAll() {
+      const t = new Date();
+      document.getElementById("elStatus").textContent = "● متصل — " + t.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("elConnectedUrl").value = apiUrl;
+      renderCategories();
+      renderVideos();
+      populateSettingsForm();
+      renderServices();
+      populateAppearanceForm();
+    }
+
+    function getUniqueCategories() {
+      const base = ["پزشکی و زیبایی", "آموزشی", "فروش و خدمات", "یوتیوب"];
+      const fromData = (dataState.portfolio || []).map(v => v.Category).filter(Boolean);
+      return [...new Set([...fromData, ...base])];
+    }
+
+    function renderCategories() {
+      const cats = getUniqueCategories();
+      document.getElementById("categoryList").innerHTML = cats.map(c => `<option value="${esc(c)}"></option>`).join("");
+      const quick = document.getElementById("quickCatChips");
+      quick.innerHTML = cats.map(c => `<button type="button" class="chip" data-pick="${esc(c)}">${esc(c)}</button>`).join("");
+      quick.querySelectorAll(".chip").forEach(btn => {
+        btn.onclick = () => { document.getElementById("addVidCat").value = btn.dataset.pick; };
+      });
+    }
+
+    function renderVideos() {
+      const items = dataState.portfolio || [];
+      document.getElementById("elVideoCount").textContent = items.length;
+
+      const filterCats = ["همه", ...new Set(items.map(v => v.Category).filter(Boolean))];
+      if (!filterCats.includes(adminFilterCat)) adminFilterCat = "همه";
+
+      const filterWrap = document.getElementById("adminFilterChips");
+      filterWrap.innerHTML = filterCats.map((c, idx) => {
+        const cnt = c === "همه" ? items.length : items.filter(v => v.Category === c).length;
+        return `<button type="button" class="chip ${c === adminFilterCat ? "active" : ""}" data-fidx="${idx}">${esc(c)} (${cnt})</button>`;
+      }).join("");
+      filterWrap.querySelectorAll(".chip").forEach(btn => {
+        btn.onclick = () => { adminFilterCat = filterCats[Number(btn.dataset.fidx)]; renderVideos(); };
+      });
+
+      const q = document.getElementById("inpSearchVideo").value.trim().toLowerCase();
+      const filtered = items.filter(v => {
+        if (adminFilterCat !== "همه" && v.Category !== adminFilterCat) return false;
+        if (q && !v.Title.toLowerCase().includes(q) && !v.Category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById("elVideoList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px;">ویدیویی با این فیلتر پیدا نشد.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(v => {
+        const id = extractDriveId(v.DriveLink);
+        const thumb = id ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w240` : "";
+        const isFirst = v.row === (items[0] && items[0].row);
+        const isLast = v.row === (items[items.length - 1] && items[items.length - 1].row);
+        return `
+          <div class="video-row">
+            <div class="video-thumb" data-preview-row="${v.row}" title="پیش‌نمایش">
+              ${thumb ? `<img src="${esc(thumb)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" />` : "▶"}
+            </div>
+            <div class="v-meta">
+              <div class="v-title">${esc(v.Title)}</div>
+              <div class="v-badges">
+                <span class="badge">${esc(v.Category)}</span>
+                <span class="badge gray">${esc(v.Orientation || "عمودی")}</span>
+              </div>
+            </div>
+            <div class="v-actions">
+              <button class="btn btn-outline btn-sm" data-move="up" data-row="${v.row}" ${isFirst ? "disabled" : ""} title="بالا">↑</button>
+              <button class="btn btn-outline btn-sm" data-move="down" data-row="${v.row}" ${isLast ? "disabled" : ""} title="پایین">↓</button>
+              <button class="btn btn-outline btn-sm" data-edit-vid="${v.row}">✏️ ویرایش</button>
+              <button class="btn btn-danger btn-sm" data-del-vid="${v.row}">🗑️ حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-preview-row]").forEach(el => {
+        el.onclick = () => {
+          const v = items.find(x => x.row === Number(el.dataset.previewRow));
+          if (!v) return;
+          const id = extractDriveId(v.DriveLink);
+          const box = document.getElementById("previewModalBox");
+          box.classList.toggle("horizontal", String(v.Orientation || "").includes("افقی"));
+          document.getElementById("previewTitle").textContent = v.Title;
+          document.getElementById("previewIframe").src = `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+          document.getElementById("previewModal").classList.add("open");
+        };
+      });
+
+      listEl.querySelectorAll("[data-move]").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            setLoading(true, "در حال تغییر ترتیب...");
+            const res = await callApi("moveVideo", { row: Number(btn.dataset.row), direction: btn.dataset.move });
+            dataState = res.data;
+            renderVideos();
+            showToast(res.message || "ترتیب تغییر کرد");
+          } catch (e) {
+            showToast(e.message, "error");
+          } finally {
+            setLoading(false);
+          }
+        };
+      });
+
+      listEl.querySelectorAll("[data-edit-vid]").forEach(btn => {
+        btn.onclick = () => {
+          const v = items.find(x => x.row === Number(btn.dataset.editVid));
+          if (!v) return;
+          editingVideoRow = v.row;
+          document.getElementById("editVidTitle").value = v.Title;
+          document.getElementById("editVidCat").value = v.Category;
+          document.getElementById("editVidLink").value = v.DriveLink;
+          document.getElementById("editVidOrient").value = String(v.Orientation || "").includes("افقی") ? "افقی" : "عمودی";
+          document.getElementById("editVideoModal").classList.add("open");
+        };
+      });
+
+      listEl.querySelectorAll("[data-del-vid]").forEach(btn => {
+        btn.onclick = async () => {
+          const v = items.find(x => x.row === Number(btn.dataset.delVid));
+          if (!v) return;
+          if (!confirm(`آیا مطمئن هستید که «${v.Title}» از سایت و گوگل شیت حذف شود؟`)) return;
+          try {
+            setLoading(true, "در حال حذف ویدیو...");
+            const res = await callApi("deleteVideo", { row: v.row });
+            dataState = res.data;
+            renderCategories();
+            renderVideos();
+            showToast(res.message || "ویدیو حذف شد");
+          } catch (e) {
+            showToast(e.message, "error");
+          } finally {
+            setLoading(false);
+          }
+        };
+      });
+    }
+
+    function populateSettingsForm() {
+      const s = dataState.settings || {};
+      const fields = [
+        "Instagram", "Phone", "Telegram", "WhatsApp",
+        "Stat1Value", "Stat1Label", "Stat2Value", "Stat2Label",
+        "Stat3Value", "Stat3Label", "Stat4Value", "Stat4Label",
+        "BrandName", "BrandBadge", "HeroTitle", "HeroSubtitle", "AboutText"
+      ];
+      fields.forEach(k => {
+        const el = document.getElementById("set" + k);
+        if (el) el.value = s[k] ?? "";
+      });
+    }
+
+    function renderServices() {
+      const list = dataState.services || [];
+      const wrap = document.getElementById("elServiceList");
+      if (list.length === 0) {
+        wrap.innerHTML = `<div style="color:var(--text-muted); text-align:center; padding:18px;">هنوز خدمتی ثبت نشده است.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(s => `
+        <div class="service-row">
+          <div>
+            <h4>${esc(s.Title)}</h4>
+            <p>${esc(s.Description || "")}</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn btn-outline btn-sm" data-edit-srv="${s.row}">✏️ ویرایش</button>
+            <button class="btn btn-danger btn-sm" data-del-srv="${s.row}">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll("[data-edit-srv]").forEach(btn => {
+        btn.onclick = () => {
+          const s = list.find(x => x.row === Number(btn.dataset.editSrv));
+          if (!s) return;
+          editingServiceRow = s.row;
+          document.getElementById("editSrvTitle").value = s.Title;
+          document.getElementById("editSrvDesc").value = s.Description;
+          document.getElementById("editServiceModal").classList.add("open");
+        };
+      });
+
+      wrap.querySelectorAll("[data-del-srv]").forEach(btn => {
+        btn.onclick = async () => {
+          const s = list.find(x => x.row === Number(btn.dataset.delSrv));
+          if (!s) return;
+          if (!confirm(`خدمت «${s.Title}» حذف شود؟`)) return;
+          try {
+            setLoading(true, "در حال حذف خدمت...");
+            const res = await callApi("deleteService", { row: s.row });
+            dataState = res.data;
+            renderServices();
+            showToast(res.message || "خدمت حذف شد");
+          } catch (e) {
+            showToast(e.message, "error");
+          } finally {
+            setLoading(false);
+          }
+        };
+      });
+    }
+
+    function populateAppearanceForm() {
+      const s = dataState.settings || {};
+      selectedTheme = String(s.Theme || "light").toLowerCase() === "dark" ? "dark" : "light";
+      document.getElementById("themeOptLight").classList.toggle("active", selectedTheme === "light");
+      document.getElementById("themeOptDark").classList.toggle("active", selectedTheme === "dark");
+
+      const color = /^#[0-9a-fA-F]{6}$/.test(String(s.AccentColor || "").trim()) ? s.AccentColor.trim() : "#FF5722";
+      document.getElementById("setAccentPicker").value = color;
+      document.getElementById("setAccentHex").value = color;
+
+      const font = s.Font || "Vazirmatn";
+      document.getElementById("setFont").value = font;
+      document.getElementById("elFontPreview").style.fontFamily = `'${font}', sans-serif`;
+    }
+
+    // Update Add Video live preview
+    function updateAddPreview() {
+      const id = extractDriveId(document.getElementById("addVidLink").value);
+      const orient = document.getElementById("addVidOrient").value;
+      const box = document.getElementById("addVidPreview");
+      box.classList.toggle("horizontal", orient.includes("افقی"));
+      if (id) {
+        box.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w400" referrerpolicy="no-referrer" alt="preview" onerror="this.parentElement.textContent='لینک شناسایی شد (کاور در دسترس نیست)'" />`;
+      } else {
+        box.innerHTML = "پیش‌نمایش کاور<br/>پس از وارد کردن لینک";
+      }
+    }
+
+    // Event bindings
+    document.getElementById("addVidLink").addEventListener("input", updateAddPreview);
+    document.getElementById("addVidOrient").addEventListener("change", updateAddPreview);
+    document.getElementById("inpSearchVideo").addEventListener("input", renderVideos);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+      };
+    });
+
+    document.getElementById("themeOptLight").onclick = () => { selectedTheme = "light"; document.getElementById("themeOptLight").classList.add("active"); document.getElementById("themeOptDark").classList.remove("active"); };
+    document.getElementById("themeOptDark").onclick = () => { selectedTheme = "dark"; document.getElementById("themeOptDark").classList.add("active"); document.getElementById("themeOptLight").classList.remove("active"); };
+
+    document.getElementById("setAccentPicker").addEventListener("input", e => { document.getElementById("setAccentHex").value = e.target.value; });
+    document.getElementById("setAccentHex").addEventListener("input", e => {
+      if (/^#[0-9a-fA-F]{6}$/.test(e.target.value.trim())) document.getElementById("setAccentPicker").value = e.target.value.trim();
+    });
+    document.querySelectorAll(".swatch").forEach(sw => {
+      sw.onclick = () => {
+        document.getElementById("setAccentPicker").value = sw.dataset.color;
+        document.getElementById("setAccentHex").value = sw.dataset.color;
+      };
+    });
+    document.getElementById("setFont").addEventListener("change", e => {
+      document.getElementById("elFontPreview").style.fontFamily = `'${e.target.value}', sans-serif`;
+    });
+
+    // Login
+    document.getElementById("btnLogin").onclick = async () => {
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+      const url = document.getElementById("inpApiUrl").value.trim();
+      const pwd = document.getElementById("inpPassword").value;
+
+      if (!url || !url.startsWith("https://script.google.com/macros/s/")) {
+        errBox.textContent = "لطفاً لینک صحیح وب‌اپ Apps Script را وارد کنید (با https://script.google.com/macros/s/ شروع می‌شود).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!pwd) {
+        errBox.textContent = "رمز عبور را وارد کنید.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      apiUrl = url;
+      password = pwd;
+      try {
+        setLoading(true, "در حال ورود و دریافت اطلاعات از گوگل شیت...");
+        const res = await callApi("login");
+        dataState = res.data;
+        if (document.getElementById("chkRemember").checked) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ apiUrl, password }));
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("dashboardView").classList.remove("hidden");
+        renderAll();
+        showToast("با موفقیت وارد پنل مدیریت شدید ✅");
+      } catch (e) {
+        errBox.textContent = e.message;
+        errBox.classList.remove("hidden");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    document.getElementById("inpPassword").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("btnLogin").click();
+    });
+
+    document.getElementById("btnLogout").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      password = "";
+      document.getElementById("inpPassword").value = "";
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    };
+
+    document.getElementById("btnRefresh").onclick = async () => {
+      try {
+        setLoading(true, "در حال همگام‌سازی...");
+        const res = await callApi("getAll");
+        dataState = res.data;
+        renderAll();
+        showToast("اطلاعات از گوگل شیت به‌روزرسانی شد ✅");
+      } catch (e) {
+        showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Add Video
+    document.getElementById("btnAddVideo").onclick = async () => {
+      const Title = document.getElementById("addVidTitle").value.trim();
+      const Category = document.getElementById("addVidCat").value.trim();
+      const DriveLink = document.getElementById("addVidLink").value.trim();
+      const Orientation = document.getElementById("addVidOrient").value;
+      const position = document.getElementById("addVidPos").value;
+      if (!Title || !Category || !DriveLink) {
+        showToast("لطفاً عنوان، دسته‌بندی و لینک گوگل درایو را وارد کنید.", "error");
+        return;
+      }
+      try {
+        setLoading(true, "در حال ذخیره ویدیو در گوگل شیت...");
+        const res = await callApi("addVideo", { item: { Title, Category, DriveLink, Orientation }, position });
+        dataState = res.data;
+        document.getElementById("addVidTitle").value = "";
+        document.getElementById("addVidLink").value = "";
+        updateAddPreview();
+        renderCategories();
+        renderVideos();
+        showToast("ویدیوی جدید روی سایت ثبت شد ✅");
+      } catch (e) {
+        showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Save Edit Video
+    function closeEditVid() { document.getElementById("editVideoModal").classList.remove("open"); }
+    document.getElementById("btnCloseEditVid").onclick = closeEditVid;
+    document.getElementById("btnCancelEditVid").onclick = closeEditVid;
+    document.getElementById("btnConfirmEditVid").onclick = async () => {
+      if (!editingVideoRow) return;
+      const item = {
+        Title: document.getElementById("editVidTitle").value.trim(),
+        Category: document.getElementById("editVidCat").value.trim(),
+        DriveLink: document.getElementById("editVidLink").value.trim(),
+        Orientation: document.getElementById("editVidOrient").value
+      };
+      try {
+        setLoading(true, "در حال ذخیره ویرایش...");
+        const res = await callApi("updateVideo", { row: editingVideoRow, item });
+        dataState = res.data;
+        closeEditVid();
+        renderCategories();
+        renderVideos();
+        showToast("تغییرات ویدیو ذخیره شد ✅");
+      } catch (e) {
+        showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Save Info Settings
+    document.getElementById("btnSaveInfo").onclick = async () => {
+      const keys = [
+        "Instagram", "Phone", "Telegram", "WhatsApp",
+        "Stat1Value", "Stat1Label", "Stat2Value", "Stat2Label",
+        "Stat3Value", "Stat3Label", "Stat4Value", "Stat4Label",
+        "BrandName", "BrandBadge", "HeroTitle", "HeroSubtitle", "AboutText"
+      ];
+      const settings = {};
+      keys.forEach(k => { settings[k] = document.getElementById("set" + k).value.trim(); });
+      try {
+        setLoading(true, "در حال ذخیره اطلاعات در گوگل شیت...");
+        const res = await callApi("saveSettings", { settings });
+        dataState = res.data;
+        populateSettingsForm();
+        showToast("اطلاعات تماس، آمار و معرفی ذخیره شد ✅");
+      } catch (e) {
+        showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Add & Edit Service
+    document.getElementById("btnAddService").onclick = async () => {
+      const Title = document.getElementById("addSrvTitle").value.trim();
+      const Description = document.getElementById("addSrvDesc").value.trim();
+      if (!Title) { showToast("عنوان خدمت را وارد کنید.", "error"); return; }
+      try {
+        setLoading(true, "در حال افزودن خدمت...");
+        const res = await callApi("addService", { item: { Title, Description } });
+        dataState = res.data;
+        document.getElementById("addSrvTitle").value = "";
+        document.getElementById("addSrvDesc").value = "";
+        renderServices();
+        showToast("خدمت جدید اضافه شد ✅");
+      } catch (e) {
+        showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    function closeEditSrv() { document.getElementById("editServiceModal").classList.remove("open"); }
+    document.getElementById("btnCloseEditSrv").onclick = closeEditSrv;
+    document.getElementById("btnCancelEditSrv").onclick = closeEditSrv;
+    document.getElementById("btnConfirmEditSrv").onclick = async () => {
+      if (!editingServiceRow) return;
+      const item = {
+        Title: document.getElementById("editSrvTitle").value.trim(),
+        Description: document.getElementById("editSrvDesc").value.trim()
+      };
+      try {
+        setLoading(true, "در حال ذخیره ویرایش...");
+        const res = await callApi("updateService", { row: editingServiceRow, item });
+        dataState = res.data;
+        closeEditSrv();
+        renderServices();
+        showToast("خدمت ویرایش شد ✅");
+      } catch (e) {
+        showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Save Appearance
+    document.getElementById("btnSaveAppearance").onclick = async () => {
+      const hex = document.getElementById("setAccentHex").value.trim();
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex)) {
+        showToast("کد رنگ باید به شکل #FF5722 باشد.", "error");
+        return;
+      }
+      const settings = {
+        Theme: selectedTheme,
+        AccentColor: hex,
+        Font: document.getElementById("setFont").value
+      };
+      try {
+        setLoading(true, "در حال ذخیره ظاهر سایت...");
+        const res = await callApi("saveSettings", { settings });
+        dataState = res.data;
+        populateAppearanceForm();
+        showToast("ظاهر سایت در گوگل شیت ذخیره شد ✅");
+      } catch (e) {
+        showToast(e.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Preview Modal Close
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("previewIframe").src = "";
+    }
+    document.getElementById("btnClosePreview").onclick = closePreview;
+    document.getElementById("previewModal").onclick = e => { if (e.target.id === "previewModal") closePreview(); };
+
+    // Auto-fill remembered creds
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && saved.apiUrl) document.getElementById("inpApiUrl").value = saved.apiUrl;
+      if (saved && saved.password) document.getElementById("inpPassword").value = saved.password;
+    } catch (e) {}
+  </script>
+</body>
+</html>
